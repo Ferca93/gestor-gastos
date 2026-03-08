@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>Gestor de Gastos</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+<script>
+if ('serviceWorker' in navigator) {
+navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+<header>
+<h1>💰 Gestor de Gastos</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Saldo actual</h2>
+<p id="saldo">0 €</p>
+
+<input id="nuevoSaldo" placeholder="Actualizar saldo">
+
+<button onclick="actualizarSaldo()">
+Actualizar saldo
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>Dinero disponible real</h2>
+
+<p id="disponibleReal">0 €</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>Tarjeta de crédito</h2>
+
+<p id="totalCredito">0 €</p>
+
+<p>Se cobra a final de mes</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>Pagos financiados</h2>
+
+<ul id="listaFinanciaciones"></ul>
+
+</div>
+
+
+<div class="card">
+
+<h2>Gastos fijos</h2>
+
+<input id="nombreFijo" placeholder="Ej: internet">
+
+<input id="importeFijo" placeholder="Importe">
+
+<button onclick="añadirGastoFijo()">
+Añadir gasto fijo
+</button>
+
+<ul id="listaFijos"></ul>
+
+</div>
+
+
+<div class="card">
+
+<h2>Añadir movimiento</h2>
+
+<input 
+id="inputMovimiento"
+placeholder="Ej: 40 mercadona"
+>
+
+<select id="metodoPago">
+<option value="cuenta">Cuenta</option>
+<option value="credito">Tarjeta crédito</option>
+</select>
+
+<button onclick="añadirMovimiento()">
+Añadir
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>Movimientos</h2>
+
+<ul id="listaMovimientos"></ul>
+
+</div>
+
+
+<div class="card">
+
+<h2>Gastos por categoría</h2>
+
+<canvas id="graficoCategorias"></canvas>
+
+</div>
+
+
+<div class="card">
+
+<h2>Evolución mensual</h2>
+
+<canvas id="graficoMensual"></canvas>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
